@@ -69,12 +69,3 @@ footer span { font-family: 'Space Mono', monospace; font-size: 11px; color: var(
 @media (max-width: 580px) {
   .nav-links { gap: 16px; }
 }
-
-.prose video {
-  display: block;
-  width: min(100%, 520px, 64vh);
-  height: auto;
-  margin: 28px auto;
-  border-radius: 12px;
-  background: #142936;
-}
