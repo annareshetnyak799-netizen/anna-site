@@ -81,6 +81,7 @@ const path = Astro.url.pathname;
   }
 
   (window as any).toggleLang = () => {
+    document.querySelectorAll<HTMLVideoElement>('video').forEach(video => video.pause());
     lang = lang === 'ru' ? 'en' : 'ru';
     localStorage.setItem('lang', lang);
     applyNav(lang);
