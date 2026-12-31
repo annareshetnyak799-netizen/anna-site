@@ -85,3 +85,17 @@ const dateEn = enPost.data.date.toLocaleDateString('en-US', { day: 'numeric', mo
 .post-footer { margin-top:64px; padding-top:40px; border-top:1px solid var(--border); }
 .post-footer p { font-size:14px; color:var(--text-muted); margin-bottom:16px; }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.film-backup').forEach(button => {
+    const video = button.closest('.prose')?.querySelector('video');
+    const backup = button.dataset.backup;
+    if (!video || !backup) return;
+    button.addEventListener('click', () => {
+      const time = video.currentTime;
+      video.src = backup;
+      video.currentTime = time;
+      video.play().catch(() => video.focus());
+    });
+  });
+</script>

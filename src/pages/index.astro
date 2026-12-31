@@ -13,7 +13,8 @@ const postPairs = Array.from(
     .values(),
 )
   .filter(pair => pair.en && pair.ru)
-  .sort((a, b) => b.en!.data.date.valueOf() - a.en!.data.date.valueOf());
+  .sort((a, b) => b.en!.data.date.valueOf() - a.en!.data.date.valueOf()
+    || b.en!.data.translationKey.localeCompare(a.en!.data.translationKey));
 ---
 <Base>
 
